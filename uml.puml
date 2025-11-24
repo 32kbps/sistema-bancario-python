@@ -1,0 +1,62 @@
+@startuml
+
+class Cliente {
+    - endereco
+    - contas
+    + realizar_transacao()
+    + adicionar_conta()
+}
+
+class PessoaFisica {
+    - nome
+    - data_nascimento
+    - cpf
+}
+
+class Conta {
+    - saldo
+    - numero
+    - agencia
+    - cliente
+    - historico
+    + sacar()
+    + depositar()
+    + nova_conta()
+}
+
+class ContaCorrente {
+    - limite
+    - limite_saques
+    + sacar()
+}
+
+class Historico {
+    - transacoes
+    + adicionar_transacao()
+}
+
+class Transacao {
+    {abstract} + valor
+    {abstract} + registrar()
+}
+
+class Saque {
+    - valor
+    + registrar()
+}
+
+class Deposito {
+    - valor
+    + registrar()
+}
+
+Cliente <|-- PessoaFisica
+Conta <|-- ContaCorrente
+Transacao <|-- Saque
+Transacao <|-- Deposito
+Conta --> Historico
+Cliente --> Conta
+Saque --> Conta
+Deposito --> Conta
+
+@enduml
